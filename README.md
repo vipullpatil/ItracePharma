@@ -39,8 +39,29 @@ python3 src/build.py
 - Dark / light mode (follows the visitor's system setting, remembers their choice)
 - Service detail pages with what it is, why it matters, techniques and key guidance
 - Accreditations with click-to-enlarge certificates
-- Quote and careers forms that open a pre-filled email to bd@itracepharma.com (no backend needed)
+- Quote and careers forms that **save submissions** (with CV upload) to a Supabase database, viewed on a private `admin.html`; until Supabase is set up they open a pre-filled email to bd@itracepharma.com
 - Responsive, keyboard accessible, respects reduced-motion settings
+
+## Save form submissions (Supabase)
+
+The site stays on GitHub Pages; the forms talk to Supabase directly. Visitors can only *submit*: database rules stop anyone reading the data except people on your admin list.
+
+1. Create a free project at <https://supabase.com> (region: Mumbai is closest).
+2. **SQL Editor → New query**: paste all of `supabase/forms.sql` and click **Run**. This creates the `quote_requests` and `job_applications` tables, a private `cvs` storage bucket (PDF/Word, 5 MB max) and a spam limit (3 per email per hour).
+3. Add your admins, in the same SQL editor (lower-case emails):
+   `insert into public.admins (email) values ('bd@itracepharma.com'), ('sushil@itracepharma.com');`
+4. **Authentication → Users → Add user → Send invitation** for each admin email (they only need the email; sign-in is by link).
+   Then in **Authentication → Sign In / Providers**, turn off **Allow new users to sign up** so only invited people can sign in.
+5. **Authentication → URL Configuration**: set Site URL to `https://vipullpatil.github.io/ItracePharma/` (or your domain) and add `https://vipullpatil.github.io/ItracePharma/admin.html` to Redirect URLs.
+6. **Project Settings → API**: copy the Project URL and the **anon / publishable** key into `assets/js/config.js`, then run `python3 src/build.py` and push.
+
+Then:
+- The Quote form saves the request and shows a confirmation; the Careers form adds a CV upload and saves the application.
+- Open **`admin.html`** (not linked anywhere, not indexed), sign in with an admin email, and you can search, filter by status, add internal notes, open CVs, reply by email, delete, and export to CSV.
+- If saving ever fails, visitors are offered the email option instead.
+- Optional email alert for each new submission: **Database → Webhooks** on insert into each table, sent to an email service such as Resend or Zapier.
+
+Never put the `service_role` / secret key in `config.js`.
 
 ## Deploy
 

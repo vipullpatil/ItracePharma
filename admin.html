@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Submissions · i-Trace admin</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1110);--panel:light-dark(#fff,#151a18);--ink:light-dark(#0f1513,#eef2ef);--mute:light-dark(#5a6460,#9aa6a1);--line:light-dark(#e1e5e2,#26302c);--green:#079649;--soft:light-dark(#eef3ef,#1b2421)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+header{background:#0d1110;color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font-size:18px}header .who{margin-left:auto;font-size:13px;color:#b8c2bd}
+header .dot{width:12px;height:12px;border-radius:50%;background:var(--green);display:inline-block;margin-right:8px}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 60px}
+h1{font-size:30px;margin:0 0 4px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.btn{font:600 14px Archivo,sans-serif;min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4c8dff;outline-offset:2px}
+input,select,textarea{font:15px Archivo,sans-serif;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:40px}
+.tabs{display:flex;gap:6px;margin:18px 0 12px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{display:inline-block;min-width:22px;padding:1px 7px;margin-left:6px;border-radius:99px;background:var(--green);color:#fff;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar input[type=search]{flex:1 1 240px}
+.list{display:grid;gap:10px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.item summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:12px;align-items:center;list-style:none}
+.item summary::-webkit-details-marker{display:none}
+.item h3{margin:0;font-size:16px}.item .sub{color:var(--mute);font-size:13px}
+.st{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.st.new{background:var(--green);color:#fff}
+.body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.item summary{grid-template-columns:1fr auto}.item summary .hide-sm{display:none}.body{grid-template-columns:1fr}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute);font-size:13px}dd{margin:0;overflow-wrap:anywhere}
+.msg{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.side label{display:block;font-size:13px;color:var(--mute);margin:0 0 4px}.side select,.side textarea{width:100%}.side textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.err{color:#d3261b;font-weight:600}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><span><span class="dot"></span><b>i-Trace</b> · Website submissions</span><span class="who" id="who"></span></header>
+<main id="app"><p class="mono">Loading…</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

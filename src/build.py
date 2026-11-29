@@ -335,6 +335,7 @@ def render(fname, active, title, desc, body):
 
 {footer()}
 
+<script src="assets/js/config.js?v={asset_ver('assets/js/config.js')}" defer></script>
 <script src="assets/js/site.js?v={asset_ver('assets/js/site.js')}" defer></script>
 </body>
 </html>
@@ -631,7 +632,7 @@ def build_careers():
   <div class="wrap">
     <div class="sec-head rv">
       <div class="idx"><b>00</b> / Apply</div>
-      <div><h2>Send us <em>your CV.</em></h2><p>Fill in your details and your email app will open a message to {EMAIL}. Please attach your CV before sending.</p></div>
+      <div><h2>Send us <em>your CV.</em></h2><p data-db-note="Fill in your details and upload your CV. It goes straight to our team.">Fill in your details and your email app will open a message to {EMAIL}. Please attach your CV before sending.</p></div>
     </div>
     <form class="career-form rv" id="careerForm" novalidate>
       <div class="row">
@@ -648,10 +649,12 @@ def build_careers():
         <div class="field"><label for="c-exp">Experience (years)</label><input id="c-exp" name="experience" inputmode="decimal" placeholder="e.g. 3"></div>
       </div>
       <div class="field"><label for="c-msg">About you</label><textarea id="c-msg" name="message" placeholder="Instruments you have worked on, key skills, notice period…"></textarea></div>
+      <div class="field file-field" data-db-only hidden><label for="c-cv">Your CV (PDF or Word, up to 5 MB)</label><input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="consent"><input type="checkbox" id="c-ok" required> I agree that my submitted data is being collected and stored.</label>
-      <button type="submit" class="btn">Prepare application email <span class="arr">→</span></button>
+      <button type="submit" class="btn" data-db-label="Submit application">Prepare application email <span class="arr">→</span></button>
       <div class="form-status" role="status" aria-live="polite"></div>
-      <p class="form-note">Opens your email client addressed to {EMAIL} · Remember to attach your CV</p>
+      <p class="form-note" data-db-note="Sent securely to the i-Trace team · Your CV is stored privately">Opens your email client addressed to {EMAIL} · Remember to attach your CV</p>
     </form>
   </div>
 </section>

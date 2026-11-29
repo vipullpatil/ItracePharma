@@ -177,13 +177,43 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
 
+  /* ---------- form storage (Supabase) with email fallback ---------- */
+  const CFG = window.ITRACE_CONFIG || {};
+  const DB = CFG.supabaseUrl && CFG.supabaseAnonKey ? CFG.supabaseUrl.replace(/\/$/, '') : '';
+  const authH = () => { const h = { apikey: CFG.supabaseAnonKey }; if (/^eyJ/.test(CFG.supabaseAnonKey)) h.Authorization = 'Bearer ' + CFG.supabaseAnonKey; return h; };
+  const loadedAt = Date.now();
+  async function saveRow(table, row) {
+    const r = await fetch(`${DB}/rest/v1/${table}`, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }, authH()), body: JSON.stringify(row) });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); const e = new Error(j.message || 'save failed'); e.status = r.status; throw e; }
+  }
+  async function uploadCV(file) {
+    const safe = file.name.toLowerCase().replace(/[^a-z0-9.\-]+/g, '-').replace(/-+/g, '-').slice(-60);
+    const rnd = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+    const path = `${new Date().toISOString().slice(0, 7)}/${rnd}-${safe}`;
+    const r = await fetch(`${DB}/storage/v1/object/cvs/${path}`, { method: 'POST', headers: Object.assign({ 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' }, authH()), body: file });
+    if (!r.ok) throw new Error('upload failed');
+    return path;
+  }
+  const clip = (v, n) => (v == null ? '' : String(v)).trim().slice(0, n) || null;
+  const isBot = f => (f.querySelector('input[name=website]') || {}).value || Date.now() - loadedAt < 2500;
+  function doneMsg(form, html) {
+    form.innerHTML = `<div class="form-done" role="status" tabindex="-1"><span class="badge ok">Received</span>${html}</div>`;
+    const d = form.querySelector('.form-done'); if (d) { d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+  }
+  // Show storage-mode wording when the database is configured
+  if (DB) {
+    $$('[data-db-note]').forEach(n => { n.textContent = n.dataset.dbNote; });
+    $$('[data-db-label]').forEach(b => { b.firstChild.textContent = b.dataset.dbLabel + ' '; });
+    $$('[data-db-only]').forEach(n => { n.hidden = false; });
+  }
+
   /* ---------- quote form ---------- */
   const qf = $('#quoteForm');
   if (qf) {
     const want = new URLSearchParams(location.search).get('study');
     if (want) { const r = $$('input[name=study]', qf).find(i => i.value === want); if (r) r.checked = true; }
     const st = $('#formStatus');
-    qf.addEventListener('submit', e => {
+    qf.addEventListener('submit', async e => {
       e.preventDefault();
       const bad = ['f-name', 'f-co', 'f-mail', 'f-msg'].map(id => document.getElementById(id)).find(i => !i.value.trim() || (i.type === 'email' && !i.checkValidity()));
       if (bad) { st.textContent = '› Please complete the required fields.'; bad.focus(); return; }
@@ -191,8 +221,18 @@
       const d = new FormData(qf);
       const body = [`Study type: ${d.get('study')}`, `Name: ${d.get('name')}`, `Company: ${d.get('company')}`, `Email: ${d.get('email')}`,
         `Phone: ${d.get('phone') || '-'}`, `Product / dosage form: ${d.get('product') || '-'}`, `Target market: ${d.get('market') || '-'}`, '', 'Details:', d.get('message')].join('\n');
-      location.href = `mailto:bd@itracepharma.com?subject=${encodeURIComponent('Study quote request — ' + d.get('study'))}&body=${encodeURIComponent(body)}`;
-      st.textContent = '› Your email app should open with the request ready to send.';
+      const mail = `mailto:bd@itracepharma.com?subject=${encodeURIComponent('Study quote request — ' + d.get('study'))}&body=${encodeURIComponent(body)}`;
+      if (!DB) { location.href = mail; st.textContent = '› Your email app should open with the request ready to send.'; return; }
+      if (isBot(qf)) { doneMsg(qf, '<h3>Thank you.</h3>'); return; }
+      const btn = qf.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = '› Sending…';
+      try {
+        await saveRow('quote_requests', { study: clip(d.get('study'), 100), name: clip(d.get('name'), 120), company: clip(d.get('company'), 160), email: clip(d.get('email'), 200),
+          phone: clip(d.get('phone'), 40), product: clip(d.get('product'), 200), market: clip(d.get('market'), 60), message: clip(d.get('message'), 5000) });
+        doneMsg(qf, `<h3>Thank you, ${String(d.get('name')).split(' ')[0].replace(/[<>&"']/g, '')}. Your study request is in.</h3><p>Our business development team will reply to <b>${String(d.get('email')).replace(/[<>&"']/g, '')}</b> with scope and pricing, usually within one working day. For anything urgent, call <a href="tel:+919096335375">+91-9096335375</a>.</p>`);
+      } catch (err) {
+        btn.disabled = false;
+        st.innerHTML = err.status === 400 && /many/i.test(err.message) ? '› You have sent several requests already. Please wait a while, or call us.' : `› Could not send right now. <a href="${mail}">Send it by email instead</a> or call +91-9096335375.`;
+      }
     });
   }
 
@@ -200,7 +240,7 @@
   const cf = $('#careerForm');
   if (cf) {
     const st = $('.form-status', cf);
-    cf.addEventListener('submit', e => {
+    cf.addEventListener('submit', async e => {
       e.preventDefault();
       const bad = ['c-name', 'c-mail', 'c-role'].map(id => document.getElementById(id)).find(i => !i.value.trim() || (i.type === 'email' && !i.checkValidity()));
       if (bad) { st.textContent = '› Please complete the required fields.'; bad.focus(); return; }
@@ -208,8 +248,25 @@
       const d = new FormData(cf);
       const body = [`Name: ${d.get('name')}`, `Email: ${d.get('email')}`, `Phone: ${d.get('phone') || '-'}`, `Area of interest: ${d.get('role')}`,
         `Qualification: ${d.get('qualification') || '-'}`, `Experience (years): ${d.get('experience') || '-'}`, '', 'About me:', d.get('message') || '-', '', '[Please attach your CV to this email]'].join('\n');
-      location.href = `mailto:bd@itracepharma.com?subject=${encodeURIComponent('Job application — ' + d.get('role') + ' — ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
-      st.textContent = '› Your email app should open. Attach your CV, then send.';
+      const mail = `mailto:bd@itracepharma.com?subject=${encodeURIComponent('Job application — ' + d.get('role') + ' — ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
+      if (!DB) { location.href = mail; st.textContent = '› Your email app should open. Attach your CV, then send.'; return; }
+      const fileIn = $('#c-cv'), file = fileIn && fileIn.files[0];
+      if (file) {
+        const okType = /\.(pdf|docx?)$/i.test(file.name);
+        if (!okType) { st.textContent = '› Please upload your CV as a PDF or Word file.'; fileIn.focus(); return; }
+        if (file.size > 5 * 1024 * 1024) { st.textContent = '› Your CV is over 5 MB. Please upload a smaller file.'; fileIn.focus(); return; }
+      }
+      if (isBot(cf)) { doneMsg(cf, '<h3>Thank you.</h3>'); return; }
+      const btn = cf.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = file ? '› Uploading your CV…' : '› Sending…';
+      try {
+        const cv = file ? await uploadCV(file) : null;
+        await saveRow('job_applications', { name: clip(d.get('name'), 120), email: clip(d.get('email'), 200), phone: clip(d.get('phone'), 40), role: clip(d.get('role'), 100),
+          qualification: clip(d.get('qualification'), 200), experience: clip(d.get('experience'), 20), message: clip(d.get('message'), 5000), cv_path: cv });
+        doneMsg(cf, `<h3>Thank you, ${String(d.get('name')).split(' ')[0].replace(/[<>&"']/g, '')}. Your application is in.</h3><p>${cv ? 'We have your CV. ' : 'You can also email your CV to <a href="mailto:bd@itracepharma.com">bd@itracepharma.com</a>. '}We will contact you if there is a suitable role.</p>`);
+      } catch (err) {
+        btn.disabled = false;
+        st.innerHTML = err.status === 400 && /many/i.test(err.message) ? '› You have applied several times already. Please wait a while.' : `› Could not send right now. <a href="${mail}">Apply by email instead</a> and attach your CV.`;
+      }
     });
   }
 
