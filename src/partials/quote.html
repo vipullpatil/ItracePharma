@@ -1,0 +1,45 @@
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="idx"><b>07</b> / Request a Quote</div>
+      <div>
+        <h2>Start a study. <em>Get a scoped quote.</em></h2>
+        <p>Choose a study, tell us about your product and packaging, and our business development team will respond with scope and pricing.</p>
+      </div>
+    </div>
+
+    <form class="q-grid" id="quoteForm" novalidate>
+      <fieldset class="study-pick rv" style="border:0">
+        <legend class="mono" style="color:var(--paper-mute);margin-bottom:.8rem">Study type</legend>
+        <input type="radio" name="study" id="st1" value="Extractables & Leachables" checked><label for="st1"><span>Extractables &amp; Leachables<small>USP 1663 / 1664 · PQRI · BPOG</small></span><span class="box"></span></label>
+        <input type="radio" name="study" id="st2" value="Nitrosamines"><label for="st2"><span>Nitrosamines<small>LC-MS/MS · GC-MS/MS</small></span><span class="box"></span></label>
+        <input type="radio" name="study" id="st3" value="Glass Delamination"><label for="st3"><span>Glass Delamination<small>USP 1660 · SEM-EDS</small></span><span class="box"></span></label>
+        <input type="radio" name="study" id="st4" value="Method Development & Validation"><label for="st4"><span>Method Development &amp; Validation<small>Stability · batch analysis</small></span><span class="box"></span></label>
+        <input type="radio" name="study" id="st5" value="Elemental Impurity Analysis"><label for="st5"><span>Elemental Impurity Analysis<small>USP 232 / 233 · ICP-MS</small></span><span class="box"></span></label>
+        <input type="radio" name="study" id="st6" value="Genotoxic Impurities"><label for="st6"><span>Genotoxic Impurities<small>Trace impurity analysis</small></span><span class="box"></span></label>
+      </fieldset>
+
+      <div class="rv">
+        <div class="row">
+          <div class="field"><label for="f-name">Full name *</label><input id="f-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="f-co">Company *</label><input id="f-co" name="company" required autocomplete="organization"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-mail">Email *</label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="f-tel">Phone</label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-prod">Product / dosage form</label><input id="f-prod" name="product" placeholder="e.g. injectable, vial + stopper"></div>
+          <div class="field"><label for="f-mkt">Target market</label>
+            <select id="f-mkt" name="market"><option value="">Select</option><option>US (USFDA)</option><option>Europe (EMA)</option><option>India</option><option>Other / multiple</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="f-msg">Study details *</label><textarea id="f-msg" name="message" required placeholder="Packaging components, sample count, timelines, applicable guideline…"></textarea></div>
+        <label class="consent"><input type="checkbox" id="f-ok" required> I agree that my submitted data is being collected and stored.</label>
+        <button type="submit" class="btn">Send Study Request <span class="arr">→</span></button>
+        <div id="formStatus" role="status" aria-live="polite"></div>
+        <p class="form-note">Opens your email client addressed to bd@itracepharma.com · Or call +91-9096335375</p>
+      </div>
+    </form>
+  </div>
+</section>
