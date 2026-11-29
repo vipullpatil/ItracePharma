@@ -123,6 +123,13 @@ INSTRUMENTS = [
 ]
 for ins in INSTRUMENTS:
     ins["file"] = f"instrument-{ins['slug']}.html"
+
+INST_SYSTEMS = {'lc-ms-ms': ('LCMSMS-Thermo-Fisher-2048x1085.jpg', 'Thermo Scientific™ TSQ Quantis™ Triple Quadrupole Mass Spectrometer', ['Chromeleon™ chromatography data system software (21 CFR)', 'Built for the low detection limits needed to quantify nitrosamine impurities', 'Used to quantify extractable and leachable compounds']), 'gc-ms-ms': ('GCMSMS-Thermo-Fisher.jpg', 'Thermo Scientific™ TSQ™ 8000 Evo Triple Quadrupole GC-MS/MS with FID detector', ['Chromeleon™ software', 'Headspace autosampler for identifying and quantifying volatile compounds', 'FID detector for routine analysis and validation of residual solvents', 'Triple quadrupole detector for nitrosamine quantification, using FDA-published and in-house methods', 'Built-in NIST library to identify most compounds seen in extractables and leachables studies']), 'icp-ms': ('ICP-MS-Thermo-Fisher-.jpg', 'Thermo Scientific™ iCAP™ RQ ICP-MS', ['Complete trace multi-element analysis with comprehensive interference removal', 'Low detection limits for heavy metals and the ICH Q3D element list', 'Qtegra™ Intelligent Scientific Data Solution™ (ISDS) software']), 'sem-eds': ('SEM-EVO-18.jpg', 'ZEISS EVO 18 Special Edition scanning electron microscope with EDS', ['High-resolution surface imaging at magnifications above 100,000×', 'EDS detects the X-rays emitted under the electron beam to show elemental composition', 'Used for surface analysis and material characterisation, including glass delamination per USP &lt;1660&gt;'])}
+for ins in INSTRUMENTS:
+    sysinfo = INST_SYSTEMS.get(ins["slug"])
+    ins["photo"] = (f"instruments/{ins['slug']}.jpg", "2022/11/" + sysinfo[0]) if sysinfo else None
+    ins["model"] = sysinfo[1] if sysinfo else None
+    ins["features"] = sysinfo[2] if sysinfo else []
 INST_BY_NAME = {i["name"]: i for i in INSTRUMENTS}
 SVC_BY_SLUG = {sv["slug"]: sv for sv in SERVICES}
 
@@ -474,12 +481,47 @@ def build_accreditations():
            "i-Trace accreditations: WHO GMP, FDA Maharashtra licence and site approval, USFDA registration (FEI 3018238790), ISO 9001:2015, MSME; NABL in process.", body)
 
 
+def inst_img(ins, alt):
+    src, remote = ins["photo"]
+    return (f'<img src="assets/{src}" data-r="{REMOTE}{remote}" alt="{alt}" loading="lazy" '
+            "onerror=\"if(this.dataset.r){this.src=this.dataset.r;this.dataset.r=''}else{this.parentNode.remove()}\">")
+
+
+def inst_thumb(ins):
+    if ins["photo"]:
+        return f'<span class="inst-thumb">{inst_img(ins, ins["name"] + " at i-Trace")}</span>'
+    return f'<span class="inst-thumb blank" aria-hidden="true"><b>{ins["name"]}</b></span>'
+
+
+def inst_media(ins):
+    if ins["photo"]:
+        return (f'<figure class="frame inst-photo rv">{inst_img(ins, ins["model"] + " at the i-Trace laboratory")}'
+                f'<figcaption class="cap"><b>●</b> {ins["name"]} · i-Trace laboratory</figcaption></figure>')
+    return f'<div class="inst-hero rv"><span class="mono">{ins["cat"]}</span><b>{ins["name"]}</b></div>'
+
+
+def system_block(ins):
+    if not ins["model"]:
+        return ""
+    feats = "".join(f"<li>{f}</li>" for f in ins["features"])
+    return (f'<div class="sd-block rv"><span class="sd-k mono">03 · Our system</span>'
+            f'<p class="sys-model">{ins["model"]}</p><ul class="feat-list">{feats}</ul></div>')
+
+
+def gallery():
+    items = "".join(
+        f'<a class="g-item rv" href="{i["file"]}"><figure class="frame">{inst_img(i, i["model"])}'
+        f'<figcaption class="cap"><b>●</b> {i["name"]}</figcaption></figure></a>'
+        for i in INSTRUMENTS if i["photo"])
+    return f'<div class="gallery">{items}</div>'
+
+
 def build_instruments():
     cards = "".join(
-        f'<a class="inst inst-link rv" href="{i["file"]}"><span class="mono">{i["cat"]}</span><h4>{i["name"]}</h4>'
-        f'<p>{i["full"]}.</p><span class="go">View instrument →</span></a>'
+        f'<a class="inst inst-link rv" href="{i["file"]}">{inst_thumb(i)}<span class="mono">{i["cat"]}</span><h4>{i["name"]}</h4>'
+        f'<p>{i["model"] or i["full"]}.</p><span class="go">View instrument →</span></a>'
         for i in INSTRUMENTS)
-    cards += ('<a class="inst inst-link rv" href="quote.html"><span class="mono">Not sure?</span><h4>Ask us</h4>'
+    cards += ('<a class="inst inst-link rv" href="quote.html"><span class="inst-thumb ask" aria-hidden="true"><b>?</b></span><span class="mono">Not sure?</span><h4>Ask us</h4>'
               '<p>Tell us your matrix and target and we will confirm the right technique.</p><span class="go">Request a quote →</span></a>')
     grid = ('    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>\n'
             f'    <div class="inst-grid">{cards}</div>')
@@ -495,7 +537,6 @@ def build_instruments():
     body = (hero +
             section("instruments", "Instruments", "Instrumentation <em>for trace-level certainty.</em>",
                     "Select an instrument to see what it does and which studies we use it for.", grid) +
-            part("band") +
             section("by-service", "By service", "Which technique <em>for which study.</em>", "The main platforms we use for each service.", table) +
             cta_band())
     render("instruments.html", "instruments", "Instruments — i-Trace Pharmaceutical Solutions",
@@ -513,10 +554,11 @@ def build_instruments():
         main = f'''<section class="svc-detail">
   <div class="wrap sd-grid">
     <article class="sd-main">
-      <div class="inst-hero rv"><span class="mono">{ins["cat"]}</span><b>{ins["name"]}</b></div>
+      {inst_media(ins)}
       <div class="sd-block rv"><span class="sd-k mono">01 · What it does</span><p>{ins["what"]}</p></div>
       <div class="sd-block rv"><span class="sd-k mono">02 · Why it matters</span><p>{ins["why"]}</p></div>
-      <div class="sd-block rv"><span class="sd-k mono">03 · Services that use it</span><div class="used-grid">{used}</div></div>
+      {system_block(ins)}
+      <div class="sd-block rv"><span class="sd-k mono">{"04" if ins["model"] else "03"} · Services that use it</span><div class="used-grid">{used}</div></div>
     </article>
     <aside class="sd-side">
       <div class="side-card side-cta">
