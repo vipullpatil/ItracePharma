@@ -787,3 +787,23 @@ section[id],article[id]{scroll-margin-top:150px}
 [data-font="calm"] .inst-thumb{margin:-1.4rem -1.4rem 1.2rem}
 [data-font="calm"] .hcard:hover,[data-font="calm"] .inst:hover,[data-font="calm"] .np-card:hover{transform:translateY(-3px)}
 [data-font="calm"] .hcard{transition:transform .3s,box-shadow .3s}
+
+/* ======================================================================
+   Calm style headings: Bricolage Grotesque (catchy display), Manrope body
+   ====================================================================== */
+[data-font="calm"]{--head:"Bricolage Grotesque","Manrope",system-ui,sans-serif}
+[data-font="calm"] :is(h1,h2,.hl,.ph-title,.big-quote,.ot-h,.cta-in h2,.svc h3,.hc-body h3,.b-title,.cert h3,.why h3,.open-box h3,.side-cta h3,.np-card b,.inst h4,.inst-hero b,.stat b,.facts b,.usp b,.marquee span,.sys-model,.visit-info h3,.used-card b,.logo>span,.wordmark,.font-btn .fb-calm){
+  font-family:var(--head);font-variation-settings:"opsz" 96}
+[data-font="calm"] :is(h1,.hl,.ph-title){font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(2.4rem,4.8vw,4.1rem)}
+[data-font="calm"] h2{font-weight:750;letter-spacing:-.03em}
+[data-font="calm"] :is(.hl em,.ph-title em){font-weight:300;letter-spacing:-.03em}
+[data-font="calm"] h2 em{font-weight:350}
+[data-font="calm"] :is(.svc h3,.hc-body h3,.cert h3,.why h3,.np-card b,.inst h4,.b-title,.side-cta h3,.open-box h3,.visit-info h3,.ot-h,.cta-in h2,.sys-model,.used-card b){font-weight:700;letter-spacing:-.02em}
+[data-font="calm"] .big-quote{font-weight:400;letter-spacing:-.02em}
+[data-font="calm"] .big-quote b{font-weight:750}
+[data-font="calm"] :is(.stat b,.inst-hero b){font-weight:300;letter-spacing:-.04em}
+[data-font="calm"] .facts b,[data-font="calm"] .usp b{font-weight:700}
+[data-font="calm"] .marquee span{font-weight:300;letter-spacing:-.03em}
+[data-font="calm"] .logo>span{font-weight:800;letter-spacing:-.02em}
+[data-font="calm"] .wordmark{font-weight:800;letter-spacing:-.05em}
+[data-font="calm"] .font-btn .fb-calm{font-weight:800;font-size:1.05rem}
