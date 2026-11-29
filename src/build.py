@@ -24,7 +24,7 @@ def part(name):
 # --------------------------------------------------------------------------
 PHONE1, PHONE2 = "+91-9096335375", "+91-9096154639"
 EMAIL = "bd@itracepharma.com"
-LINKEDIN = "https://www.linkedin.com/in/itrace-pharma-solutions-private-limited-4b5087212"
+LINKEDIN = "https://www.linkedin.com/company/itrace-pharmaceutical-solutions-private-limited/"
 
 def photo(src, remote, alt, cls=""):
     c = f' class="{cls}"' if cls else ""
