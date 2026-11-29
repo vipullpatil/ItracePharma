@@ -133,8 +133,6 @@ STOCK_PHOTOS = {
                  page="https://commons.wikimedia.org/wiki/File:FTIR_spectrometer.png"),
     "uv": dict(artist="Wiki210397", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/",
                page="https://commons.wikimedia.org/wiki/File:Wiki21039722.jpg"),
-    "icp-ms": dict(artist="Sarka Na kopci", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/",
-                   page="https://commons.wikimedia.org/wiki/File:HR-ICP-MS,_high-resolution_inductively_coupled_plasma_ionization_mass_spectrometer_used_for_multi-element_analysis,_in_CAFIA_laboratory,_Czech_Republic.png"),
 }
 for ins in INSTRUMENTS:
     sysinfo = INST_SYSTEMS.get(ins["slug"])
