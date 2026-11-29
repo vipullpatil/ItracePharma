@@ -4,18 +4,19 @@ Redesigned website for **i-Trace Pharmaceutical Solutions Pvt. Ltd.**, an analyt
 
 ## Pages
 
-| Page | File |
+Every item in a header dropdown opens its own page (no scrolling to sections).
+
+| Menu | Pages |
 |---|---|
 | Home | `index.html` |
-| About Us | `about.html` |
-| Services (overview) | `services.html` |
-| One page per service | `service-*.html` (6 pages) |
+| About Us ▾ | `about.html` (About i-Trace), `vision-mission.html`, `founders.html` |
+| Services ▾ | `services.html` (all services) + `service-*.html` (one per service) |
 | Accreditations | `accreditations.html` |
-| Instruments | `instruments.html` |
+| Instruments ▾ | `instruments.html` (all instruments) + `instrument-*.html` (one per instrument) |
 | Careers | `careers.html` |
-| Contact Us + quote form | `contact.html` |
+| Contact Us ▾ | `contact.html` (contact details + map), `quote.html` (Request a Quote) |
 
-Every page shares the same header (with dropdown menus), footer, `assets/css/site.css` and `assets/js/site.js`.
+Every page shares the same header, footer, `assets/css/site.css` and `assets/js/site.js`.
 
 ## Editing
 
@@ -34,7 +35,7 @@ python3 src/build.py
 
 ## Features
 
-- Separate pages with dropdown navigation and a sticky in-page menu on every inner page
+- Separate pages with dropdown navigation, plus a tab bar on inner pages linking to the other pages in the same section
 - Dark / light mode (follows the visitor's system setting, remembers their choice)
 - Service detail pages with what it is, why it matters, techniques and key guidance
 - Accreditations with click-to-enlarge certificates

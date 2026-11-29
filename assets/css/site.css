@@ -644,3 +644,34 @@ section[id],article[id]{scroll-margin-top:150px}
   .has-dd.open>.dd{display:grid}
   .menu.open .dd a{padding:.75rem .6rem;font-size:.74rem;border-bottom:0;white-space:normal}
 }
+
+/* ======================================================================
+   Sector pages: "also in this section", instrument pages
+   ====================================================================== */
+.next-pages{padding:0 0 clamp(4rem,8vw,6rem)}
+.np-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.np-card{position:relative;display:flex;flex-direction:column;gap:.4rem;padding:1.6rem 3.5rem 1.6rem 1.6rem;border:1px solid var(--line2);background:var(--bg2);transition:border-color .25s,transform .25s}
+.np-card .mono{color:var(--mute);font-size:.62rem}
+.np-card b{font-size:1.3rem;font-weight:650;letter-spacing:-.01em}
+.np-card small{color:var(--mute);font-size:.88rem}
+.np-card .arr{position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);color:var(--acid);font-size:1.3rem;transition:transform .25s}
+.np-card:hover{border-color:var(--acid);transform:translateY(-2px)}
+.np-card:hover .arr{transform:translate(4px,-50%)}
+.inst-link{display:flex;flex-direction:column;gap:.2rem}
+.inst-link .go{margin-top:auto;padding-top:1rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+.inst-link:hover .go{color:var(--acid)}
+.inst-hero{aspect-ratio:16/6;border:1px solid var(--line2);margin-bottom:2.4rem;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 80% 20%,var(--acid-dim),transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px,var(--bg2)}
+.inst-hero .mono{color:var(--acid)}
+.inst-hero b{font-size:clamp(3rem,8vw,6.5rem);font-weight:300;font-stretch:122%;letter-spacing:-.04em;line-height:.9;margin-top:.6rem}
+.used-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem}
+.used-card{position:relative;display:flex;flex-direction:column;gap:.3rem;padding:1.1rem 2.6rem 1.1rem 1.1rem;border:1px solid var(--line2);background:var(--bg2);transition:border-color .2s}
+.used-card .mono{color:var(--mute);font-size:.62rem}
+.used-card b{font-weight:600}
+.used-card .arr{position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--acid)}
+.used-card:hover{border-color:var(--acid)}
+.side-nav a span{min-width:0}
+.plain-sec{padding:clamp(3rem,6vw,4.5rem) 0}
+.plain-sec .mv{margin-top:0}
+.plain-sec .team h3{display:none}
+.plain-sec .founders-wrap{max-width:820px}

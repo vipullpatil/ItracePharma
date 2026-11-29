@@ -89,26 +89,63 @@ SERVICES = [
 ]
 for sv in SERVICES:
     sv["file"] = f"service-{sv['slug']}.html"
-    sv["quote"] = f"contact.html?study={quote(sv['study'])}#quote"
+    sv["quote"] = f"quote.html?study={quote(sv['study'])}"
+
+INSTRUMENTS = [
+    dict(slug="lc-ms-ms", name="LC-MS/MS", cat="Mass spectrometry", full="Liquid chromatography – tandem mass spectrometry",
+         what="Liquid chromatography separates the compounds in a sample; a tandem (triple quadrupole) mass spectrometer then selects each target ion and a characteristic fragment, giving highly selective and sensitive quantitation even in complex matrices.",
+         why="It is the workhorse for trace-level work on non-volatile and thermally labile compounds, where limits are set in nanograms per day or parts per million.",
+         uses=["nitrosamines", "genotoxic-impurities", "extractables-leachables", "method-development-validation"]),
+    dict(slug="gc-ms-ms", name="GC-MS/MS", cat="Mass spectrometry", full="Gas chromatography – mass spectrometry (single and triple quadrupole)",
+         what="Gas chromatography separates volatile and semi-volatile compounds, which are then identified and quantified by mass spectrometry. Single-quadrupole mode supports screening and identification; triple-quadrupole mode gives selective trace quantitation.",
+         why="It is suited to volatile analytes such as small nitrosamines (e.g. NDMA, NDEA), volatile and semi-volatile extractables, and reactive genotoxic impurities such as alkyl halides.",
+         uses=["nitrosamines", "extractables-leachables", "genotoxic-impurities", "method-development-validation"]),
+    dict(slug="icp-ms", name="ICP-MS", cat="Elemental analysis", full="Inductively coupled plasma mass spectrometry",
+         what="An argon plasma breaks the sample down into atoms and ionises them; the mass spectrometer then measures each element by mass, many elements in a single run.",
+         why="It detects metals at trace and ultra-trace levels, as needed for elemental impurity limits under ICH Q3D and USP &lt;232&gt;/&lt;233&gt;, elemental extractables, and glass extract chemistry.",
+         uses=["elemental-impurity-analysis", "extractables-leachables", "glass-delamination"]),
+    dict(slug="sem-eds", name="SEM-EDS", cat="Surface analysis", full="Scanning electron microscopy with energy-dispersive X-ray spectroscopy",
+         what="An electron beam produces high-magnification images of a surface, while EDS reads the X-rays it emits to show which elements are present and where.",
+         why="It reveals surface damage and glass flakes (lamellae) that cannot be seen by eye, and identifies the elemental make-up of particles and surfaces.",
+         uses=["glass-delamination"]),
+    dict(slug="hplc", name="HPLC", cat="Chromatography", full="High-performance liquid chromatography",
+         what="A high-pressure liquid chromatograph separates the components of a sample on a packed column, and a detector (such as UV) measures each one.",
+         why="It is the core technique for assay and related-substance methods, stability studies and batch analysis, and the starting point for most method development and validation.",
+         uses=["method-development-validation"]),
+    dict(slug="ftir", name="FTIR", cat="Spectroscopy", full="Fourier-transform infrared spectroscopy",
+         what="Infrared light is passed through or reflected from a sample; the absorption pattern acts as a fingerprint of its chemical bonds and functional groups.",
+         why="It identifies materials quickly, for example confirming the polymer type of packaging components in extractables studies, or supporting identity testing.",
+         uses=["extractables-leachables", "method-development-validation"]),
+    dict(slug="uv", name="UV", cat="Spectroscopy", full="UV spectrophotometer",
+         what="A UV spectrophotometer measures how much ultraviolet (and visible) light a solution absorbs at set wavelengths.",
+         why="It provides fast, reliable quantitative measurements that support assays and method development work.",
+         uses=["method-development-validation"]),
+]
+for ins in INSTRUMENTS:
+    ins["file"] = f"instrument-{ins['slug']}.html"
+INST_BY_NAME = {i["name"]: i for i in INSTRUMENTS}
+SVC_BY_SLUG = {sv["slug"]: sv for sv in SERVICES}
 
 NAV = [
     ("home", "Home", "index.html", None),
     ("about", "About Us", "about.html", [
-        ("Overview", "about.html#overview"), ("Mission &amp; Vision", "about.html#mission"),
-        ("Our Team", "about.html#team"), ("Founders", "about.html#founders")]),
+        ("About i-Trace", "about.html"), ("Vision &amp; Mission", "vision-mission.html"), ("Founders", "founders.html")]),
     ("services", "Services", "services.html",
-        [("All services", "services.html")] + [(sv["title"], sv["file"]) for sv in SERVICES] +
-        [("Compliance &amp; standards", "services.html#standards"), ("How a study runs", "services.html#process")]),
-    ("accreditations", "Accreditations", "accreditations.html", [
-        ("Certificates", "accreditations.html#certificates"), ("Registrations at a glance", "accreditations.html#registrations"),
-        ("Request certificate copies", "accreditations.html#copies")]),
-    ("instruments", "Instruments", "instruments.html", [
-        ("Our instruments", "instruments.html#instruments"), ("Technique by service", "instruments.html#by-service")]),
-    ("careers", "Careers", "careers.html", [
-        ("Why join us", "careers.html#why"), ("Openings", "careers.html#openings"), ("Apply", "careers.html#apply")]),
+        [("All services", "services.html")] + [(sv["title"], sv["file"]) for sv in SERVICES]),
+    ("accreditations", "Accreditations", "accreditations.html", None),
+    ("instruments", "Instruments", "instruments.html",
+        [("All instruments", "instruments.html")] + [(i["name"], i["file"]) for i in INSTRUMENTS]),
+    ("careers", "Careers", "careers.html", None),
     ("contact", "Contact Us", "contact.html", [
-        ("Contact details", "contact.html#contact"), ("Request a quote", "contact.html#quote"), ("Visit the lab", "contact.html#visit")]),
+        ("Contact details", "contact.html"), ("Request a Quote", "quote.html")]),
 ]
+
+SECTORS = {k: sub for k, _, _, sub in NAV if sub}
+
+
+def sector_nav(key, current):
+    """Sibling pages of a menu section, shown as tabs under the page header."""
+    return [(t, h, h == current) for t, h in SECTORS[key]]
 
 AC = ' aria-current="page"'
 CARET = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
@@ -138,7 +175,7 @@ def header(active):
       <a href="tel:{PHONE1.replace('-', '')}">{PHONE1}</a>
       <a class="tb-mail" href="mailto:{EMAIL}">{EMAIL}</a>
       <a class="tb-li" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="tb-cta" href="contact.html#quote">Enquire Now →</a>
+      <a class="tb-cta" href="quote.html">Enquire Now →</a>
     </span>
   </div></div>
   <div class="wrap nav">
@@ -149,11 +186,11 @@ def header(active):
     <nav aria-label="Main">
     <ul class="menu" id="menu">
 {menu}
-      <li class="m-cta"><a href="contact.html#quote" class="btn">Request a Quote <span class="arr">→</span></a></li>
+      <li class="m-cta"><a href="quote.html" class="btn">Request a Quote <span class="arr">→</span></a></li>
     </ul>
     </nav>
     <div class="nav-right">
-    <a href="contact.html#quote" class="btn">Request a Quote <span class="arr">→</span></a>
+    <a href="quote.html" class="btn">Request a Quote <span class="arr">→</span></a>
     <button class="theme-btn" id="themeBtn" aria-label="Switch to light mode">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -176,7 +213,7 @@ def footer():
       </div>
       <div><h5>Quick Links</h5><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="accreditations.html">Accreditations</a></li><li><a href="instruments.html">Instruments</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
       <div><h5>Services</h5><ul>{svc}</ul></div>
-      <div><h5>Get in touch</h5><ul><li><a href="tel:{PHONE1.replace('-', '')}">{PHONE1}</a></li><li><a href="tel:{PHONE2.replace('-', '')}">{PHONE2}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="mailto:sushil@itracepharma.com">sushil@itracepharma.com</a></li><li><a href="contact.html#quote">Request a quote →</a></li></ul></div>
+      <div><h5>Get in touch</h5><ul><li><a href="tel:{PHONE1.replace('-', '')}">{PHONE1}</a></li><li><a href="tel:{PHONE2.replace('-', '')}">{PHONE2}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="mailto:sushil@itracepharma.com">sushil@itracepharma.com</a></li><li><a href="quote.html">Request a quote →</a></li></ul></div>
     </div>
     <div class="wordmark" aria-hidden="true">i-TRACE</div>
     <div class="f-bottom mono">
@@ -194,7 +231,7 @@ HEAD_SCRIPT = ("<script>(function(){var t;try{t=localStorage.getItem('itrace-the
     "else{var b=i.closest('.cert-img');if(b){b.classList.add('noimg');b.setAttribute('aria-disabled','true')}i.remove()}};</script>")
 
 
-def page_hero(crumb, title, lead, bg, subnav):
+def page_hero(crumb, title, lead, bg, subnav, label="In this section"):
     crumbs = '<a href="index.html">Home</a>' + "".join(
         f' <span aria-hidden="true">/</span> ' + (f'<a href="{h}">{t}</a>' if h else f'<span aria-current="page">{t}</span>')
         for t, h in crumb)
@@ -203,7 +240,7 @@ def page_hero(crumb, title, lead, bg, subnav):
     sub = ""
     if subnav:
         links = "".join(f'<a href="{h}"{AC if cur else ""}>{t}</a>' for t, h, cur in subnav)
-        sub = f'''<nav class="subnav" aria-label="On this page"><div class="wrap sn-in"><span class="mono sn-label">{subnav_label(subnav)}</span><div class="sn-links">{links}</div></div></nav>'''
+        sub = f'''<nav class="subnav" aria-label="{label}"><div class="wrap sn-in"><span class="mono sn-label">{label}</span><div class="sn-links">{links}</div></div></nav>'''
     return f'''<section class="page-hero">
   {bgimg}
   <div class="wrap">
@@ -215,16 +252,12 @@ def page_hero(crumb, title, lead, bg, subnav):
 {sub}'''
 
 
-def subnav_label(subnav):
-    return "Services" if any(h.startswith("service-") for _, h, _ in subnav) else "On this page"
-
-
 def fix_links(html):
     """Point old one-page anchors at the right page when the target isn't on this page."""
     targets = {"home": "index.html", "about": "about.html", "services": "services.html",
                "accreditations": "accreditations.html", "instruments": "instruments.html",
-               "contact": "contact.html", "quote": "contact.html#quote", "standards": "services.html#standards",
-               "process": "services.html#process"}
+               "contact": "contact.html", "quote": "quote.html", "standards": "services.html",
+               "process": "services.html"}
     ids = set(re.findall(r'id="([^"]+)"', html))
     def rep(m):
         anchor = m.group(1)
@@ -293,11 +326,15 @@ def section(id_, idx_label, heading, intro, inner, cls=""):
 '''
 
 
+def plain(id_, inner):
+    return f'<section id="{id_}" class="plain-sec">\n  <div class="wrap">\n{inner}\n  </div>\n</section>\n'
+
+
 def cta_band(title="Ready to start a study?", text="Tell us about your product and packaging, and our team will respond with scope and pricing."):
     return f'''<section class="cta-band">
   <div class="wrap cta-in rv">
     <div><span class="mono tag">Next step</span><h2>{title}</h2><p>{text}</p></div>
-    <div class="cta-btns"><a class="btn" href="contact.html#quote">Request a Quote <span class="arr">→</span></a><a class="btn ghost" href="tel:{PHONE1.replace('-', '')}">Call {PHONE1}</a></div>
+    <div class="cta-btns"><a class="btn" href="quote.html">Request a Quote <span class="arr">→</span></a><a class="btn ghost" href="tel:{PHONE1.replace('-', '')}">Call {PHONE1}</a></div>
   </div>
 </section>
 '''
@@ -329,21 +366,44 @@ def build_home():
            body)
 
 
+def next_pages(items):
+    cards = "".join(
+        f'<a class="np-card rv" href="{h}"><span class="mono">Also in this section</span><b>{t}</b><small>{d}</small><span class="arr">→</span></a>'
+        for t, h, d in items)
+    return f'<section class="next-pages"><div class="wrap"><div class="np-grid">{cards}</div></div></section>\n'
+
+
 def build_about():
     hero = page_hero([("About Us", None)], "About <em>i-Trace</em>",
                      "Founded on September 26, 2020 by likeminded experts in analytical chemistry, with a team bringing over 30 years of pharmaceutical industry experience.",
-                     ("1600x900.jpg", "2022/11/1600x900.jpg"),
-                     [("Overview", "#overview", False), ("Mission &amp; Vision", "#mission", False), ("Our Team", "#team", False), ("Founders", "#founders", False)])
+                     ("1600x900.jpg", "2022/11/1600x900.jpg"), sector_nav("about", "about.html"), "About Us")
     left = part("about_left").replace('<div class="rv">', '<div class="rv ov-grid">', 1)
-    founders = f'<div class="founders-wrap">{part("founders")}<p class="f-hint mono">Select a name to view their LinkedIn profile.</p></div>'
     body = (hero +
             section("overview", "Overview", "Welcome to <em>the laboratory.</em>", "", left) +
-            section("mission", "Mission &amp; Vision", "What drives <em>our work.</em>", "", part("mv").replace('margin-top:4rem', '')) +
             section("team", "Our Team", "People <em>you can rely on.</em>", "", part("ourteam")) +
-            section("founders", "Founders", "The people <em>behind i-Trace.</em>", "", founders) +
-            cta_band())
+            next_pages([("Vision &amp; Mission", "vision-mission.html", "What drives our work"),
+                        ("Founders", "founders.html", "The people behind i-Trace")]))
     render("about.html", "about", "About Us — i-Trace Pharmaceutical Solutions",
-           "About i-Trace Pharmaceutical Solutions: founded September 26, 2020 in Ambernath, mission, vision, team and founders.", body)
+           "About i-Trace Pharmaceutical Solutions: founded September 26, 2020 in Ambernath; our team and facility.", body)
+
+    hero = page_hero([("About Us", "about.html"), ("Vision &amp; Mission", None)], "Vision <em>&amp; Mission</em>",
+                     "What we aim to be, and how we work for our clients every day.",
+                     ("1600x900.jpg", "2022/11/1600x900.jpg"), sector_nav("about", "vision-mission.html"), "About Us")
+    body = (hero + plain("mission", part("mv")) +
+            next_pages([("About i-Trace", "about.html", "Overview, team and facility"),
+                        ("Founders", "founders.html", "The people behind i-Trace")]))
+    render("vision-mission.html", "about", "Vision & Mission — i-Trace Pharmaceutical Solutions",
+           "i-Trace vision and mission: GxP-compliant analytical services with a global regulatory perspective.", body)
+
+    hero = page_hero([("About Us", "about.html"), ("Founders", None)], "Our <em>founders</em>",
+                     "The people behind i-Trace. Select a name to view their LinkedIn profile.",
+                     ("lab-slide1.jpg", "revslider/lab-slide1.jpg"), sector_nav("about", "founders.html"), "About Us")
+    founders = f'<div class="founders-wrap">{part("founders")}</div>'
+    body = (hero + plain("founders", founders) +
+            next_pages([("About i-Trace", "about.html", "Overview, team and facility"),
+                        ("Vision &amp; Mission", "vision-mission.html", "What drives our work")]))
+    render("founders.html", "about", "Founders — i-Trace Pharmaceutical Solutions",
+           "Founders of i-Trace Pharmaceutical Solutions: Dr. Atul Nalavade, Dr. Neha Wandare, Mr. Saurabh Chaudhari, Mr. Sushil Davande, Mr. Vivek Nalawade.", body)
 
 
 def build_services():
@@ -361,8 +421,7 @@ def build_services():
                                   f'aria-label="More about {re.sub("<[^>]+>", "", sv["title"]).replace("&amp;", "and")}">Learn more <span aria-hidden="true">↻</span></button><a class="go page-link" href="{sv["file"]}">Full page →</a>', 1)
     hero = page_hero([("Services", None)], "Our <em>services</em>",
                      "Analytical testing for pharmaceutical packaging and drug products, built around USP, ICH, PQRI, BPOG, ISO and EMEA guidance.",
-                     ("lab-slide1.jpg", "revslider/lab-slide1.jpg"),
-                     [(sv["title"], sv["file"], False) for sv in SERVICES])
+                     ("lab-slide1.jpg", "revslider/lab-slide1.jpg"), sector_nav("services", "services.html"), "Services")
     body = hero + sv_part + part("standards") + part("band") + part("process") + cta_band()
     render("services.html", "services", "Services — i-Trace Pharmaceutical Solutions",
            "Extractables & leachables, nitrosamines, glass delamination, method development & validation, elemental and genotoxic impurity analysis.", body)
@@ -373,11 +432,11 @@ def build_service_pages():
         is_svg = "<svg" in sv["img"]
         img = (re.sub(r'^<figure class="frame ph illus" aria-hidden="true">', '<figure class="frame sd-img illus" aria-hidden="true">', sv["img"].strip())
                if is_svg else f'<figure class="frame sd-img">{sv["img"]}</figure>')
-        tech = "".join(f'<a class="chip" href="instruments.html#instruments">{t}</a>' for t in sv["tech"])
+        tech = "".join(f'<a class="chip" href="{INST_BY_NAME[t]["file"]}">{t} →</a>' for t in sv["tech"])
         guide = "".join(f'<span class="chip">{g}</span>' for g in sv["guide"])
         others = "".join(f'<a href="{o["file"]}"{AC if o is sv else ""}><span>{o["code"]}</span>{o["title"]}</a>' for o in SERVICES)
         hero = page_hero([("Services", "services.html"), (sv["title"], None)], sv["title"], sv["short"], None,
-                         [(o["title"], o["file"], o is sv) for o in SERVICES])
+                         sector_nav("services", sv["file"]), "Services")
         body = hero + f'''<section class="svc-detail">
   <div class="wrap sd-grid">
     <article class="sd-main">
@@ -409,33 +468,77 @@ def build_accreditations():
     acc = acc.replace('<section id="accreditations"', '<section id="certificates"')
     acc = acc.replace('<article class="cert cert-cta rv">', '<article class="cert cert-cta rv" id="copies">')
     hero = page_hero([("Accreditations", None)], "Accreditations &amp; <em>certifications</em>",
-                     "Our laboratory operates under recognised national and international quality and regulatory approvals.",
-                     None, [("Certificates", "#certificates", False), ("Registrations at a glance", "#registrations", False), ("Request copies", "#copies", False)])
-    creds = section("registrations", "At a glance", "Registrations <em>at a glance.</em>", "", part("creds").replace(' id="creds"', ""))
-    body = hero + acc + creds + cta_band("Need our certificates for an audit?", "We can share certificate copies for your supplier qualification and audit files.")
+                     "Our laboratory operates under recognised national and international quality and regulatory approvals.", None, None)
+    body = hero + acc + cta_band("Need our certificates for an audit?", "We can share certificate copies for your supplier qualification and audit files.")
     render("accreditations.html", "accreditations", "Accreditations — i-Trace Pharmaceutical Solutions",
            "i-Trace accreditations: WHO GMP, FDA Maharashtra licence and site approval, USFDA registration (FEI 3018238790), ISO 9001:2015, MSME; NABL in process.", body)
 
 
 def build_instruments():
-    rows = "".join(f'<tr><th scope="row"><a href="{sv["file"]}">{sv["title"]}</a></th><td>{"".join(f"<span class=chip>{t}</span>" for t in sv["tech"])}</td></tr>' for sv in SERVICES)
-    table = f'<div class="tbl-wrap rv"><table class="tech-tbl"><thead><tr><th scope="col">Service</th><th scope="col">Main techniques</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    cards = "".join(
+        f'<a class="inst inst-link rv" href="{i["file"]}"><span class="mono">{i["cat"]}</span><h4>{i["name"]}</h4>'
+        f'<p>{i["full"]}.</p><span class="go">View instrument →</span></a>'
+        for i in INSTRUMENTS)
+    cards += ('<a class="inst inst-link rv" href="quote.html"><span class="mono">Not sure?</span><h4>Ask us</h4>'
+              '<p>Tell us your matrix and target and we will confirm the right technique.</p><span class="go">Request a quote →</span></a>')
+    grid = ('    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>\n'
+            f'    <div class="inst-grid">{cards}</div>')
+    rows = ""
+    for sv in SERVICES:
+        chips = "".join(f'<a class="chip" href="{INST_BY_NAME[t]["file"]}">{t}</a>' for t in sv["tech"])
+        rows += f'<tr><th scope="row"><a href="{sv["file"]}">{sv["title"]}</a></th><td>{chips}</td></tr>'
+    table = ('<div class="tbl-wrap rv"><table class="tech-tbl"><thead><tr><th scope="col">Service</th>'
+             f'<th scope="col">Main techniques</th></tr></thead><tbody>{rows}</tbody></table></div>')
     hero = page_hero([("Instruments", None)], "Our <em>instruments</em>",
                      "Mass spectrometry, elemental analysis, surface analysis, chromatography and spectroscopy for trace-level certainty.",
-                     ("lab-slide1.jpg", "revslider/lab-slide1.jpg"),
-                     [("Our instruments", "#instruments", False), ("Technique by service", "#by-service", False)])
-    body = (hero + part("instruments") + part("band") +
-            section("by-service", "By service", "Which technique <em>for which study.</em>", "The main platforms we use for each service. Tell us your matrix and target, and we'll confirm the right approach.", table) +
+                     ("lab-slide1.jpg", "revslider/lab-slide1.jpg"), sector_nav("instruments", "instruments.html"), "Instruments")
+    body = (hero +
+            section("instruments", "Instruments", "Instrumentation <em>for trace-level certainty.</em>",
+                    "Select an instrument to see what it does and which studies we use it for.", grid) +
+            part("band") +
+            section("by-service", "By service", "Which technique <em>for which study.</em>", "The main platforms we use for each service.", table) +
             cta_band())
     render("instruments.html", "instruments", "Instruments — i-Trace Pharmaceutical Solutions",
            "LC-MS/MS, GC-MS/MS, ICP-MS, SEM-EDS, HPLC, FTIR and UV instrumentation at i-Trace, Ambernath.", body)
+
+    for ins in INSTRUMENTS:
+        used = "".join(
+            f'<a class="used-card rv" href="{SVC_BY_SLUG[u]["file"]}"><span class="mono">{SVC_BY_SLUG[u]["code"]}</span>'
+            f'<b>{SVC_BY_SLUG[u]["title"]}</b><span class="arr">→</span></a>'
+            for u in ins["uses"])
+        others = "".join(f'<a href="{o["file"]}"{AC if o is ins else ""}><span>{o["cat"]}</span>{o["name"]}</a>' for o in INSTRUMENTS)
+        hero = page_hero([("Instruments", "instruments.html"), (ins["name"], None)], ins["name"], ins["full"] + ".", None,
+                         sector_nav("instruments", ins["file"]), "Instruments")
+        tel = PHONE1.replace("-", "")
+        main = f'''<section class="svc-detail">
+  <div class="wrap sd-grid">
+    <article class="sd-main">
+      <div class="inst-hero rv"><span class="mono">{ins["cat"]}</span><b>{ins["name"]}</b></div>
+      <div class="sd-block rv"><span class="sd-k mono">01 · What it does</span><p>{ins["what"]}</p></div>
+      <div class="sd-block rv"><span class="sd-k mono">02 · Why it matters</span><p>{ins["why"]}</p></div>
+      <div class="sd-block rv"><span class="sd-k mono">03 · Services that use it</span><div class="used-grid">{used}</div></div>
+    </article>
+    <aside class="sd-side">
+      <div class="side-card side-cta">
+        <span class="mono tag">Need this analysis?</span>
+        <h3>Tell us your sample and target</h3>
+        <p>We will confirm whether {ins["name"]} is the right technique and send you a scoped quote.</p>
+        <a class="btn" href="quote.html">Request a Quote <span class="arr">→</span></a>
+        <a class="btn ghost" href="tel:{tel}">Call {PHONE1}</a>
+      </div>
+      <nav class="side-card side-nav" aria-label="All instruments"><h4 class="mono">All instruments</h4>{others}</nav>
+    </aside>
+  </div>
+</section>
+'''
+        render(ins["file"], "instruments", f"{ins['name']} — i-Trace Pharmaceutical Solutions",
+               f"{ins['full']} at i-Trace, Ambernath.", hero + main + cta_band())
 
 
 def build_careers():
     hero = page_hero([("Careers", None)], "Build your career <em>in analytical science</em>",
                      "Join a GxP-focused analytical laboratory working on studies for regulated markets.",
-                     ("lab-slide1.jpg", "revslider/lab-slide1.jpg"),
-                     [("Why join us", "#why", False), ("Openings", "#openings", False), ("Apply", "#apply", False)])
+                     ("lab-slide1.jpg", "revslider/lab-slide1.jpg"), None)
     why = '''    <div class="why-grid">
       <article class="why rv"><span class="why-n mono">01</span><h3>Advanced instrumentation</h3><p>Work hands-on with LC-MS/MS, GC-MS/MS, ICP-MS, SEM-EDS, HPLC, FTIR and UV.</p></article>
       <article class="why rv"><span class="why-n mono">02</span><h3>Regulated-market work</h3><p>Contribute to studies built around USP, ICH, PQRI, BPOG, ISO and EMEA guidance for client submissions.</p></article>
@@ -484,12 +587,20 @@ def build_careers():
 
 def build_contact():
     hero = page_hero([("Contact Us", None)], "Talk to <em>the lab</em>",
-                     "Call, email or send a study request. We're open Monday to Saturday, 09:30 – 18:30 IST.",
-                     None, [("Contact details", "#contact", False), ("Request a quote", "#quote", False), ("Visit the lab", "#visit", False)])
-    visit = section("visit", "Visit the lab", "Find <em>us.</em>", "", part("visit").replace("margin-top:4rem", ""))
-    body = hero + part("contact").replace("Talk to <em>the lab.</em>", "Get in <em>touch.</em>") + part("quote") + visit
+                     "Call, email or visit us. We're open Monday to Saturday, 09:30 – 18:30 IST.",
+                     None, sector_nav("contact", "contact.html"), "Contact Us")
+    visit = section("visit", "Visit the lab", "Find <em>us.</em>", "", part("visit"))
+    body = (hero + part("contact").replace("Talk to <em>the lab.</em>", "Get in <em>touch.</em>") + visit +
+            next_pages([("Request a Quote", "quote.html", "Send us your study details")]))
     render("contact.html", "contact", "Contact Us — i-Trace Pharmaceutical Solutions",
-           "Contact i-Trace in Ambernath (East), Thane: +91-9096335375, bd@itracepharma.com. Request a quote for E&L, nitrosamine and glass delamination studies.", body)
+           "Contact i-Trace in Ambernath (East), Thane: +91-9096335375, bd@itracepharma.com.", body)
+
+    hero = page_hero([("Contact Us", "contact.html"), ("Request a Quote", None)], "Request <em>a quote</em>",
+                     "Choose a study and tell us about your product and packaging. Our business development team will respond with scope and pricing.",
+                     None, sector_nav("contact", "quote.html"), "Contact Us")
+    body = hero + part("quote") + next_pages([("Contact details", "contact.html", "Phone, email, hours and map")])
+    render("quote.html", "contact", "Request a Quote — i-Trace Pharmaceutical Solutions",
+           "Request a quote for extractables & leachables, nitrosamine, glass delamination, method validation, elemental and genotoxic impurity studies.", body)
 
 
 if __name__ == "__main__":
