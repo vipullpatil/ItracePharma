@@ -50,7 +50,7 @@ Hosted on GitHub Pages from the `main` branch root (`.nojekyll` keeps files serv
 
 Instrument photos for LC-MS/MS, GC-MS/MS, ICP-MS and SEM-EDS are i-Trace's own (from itracepharma.com). Representative photos from Wikimedia Commons:
 
-- HPLC — Dqwyy, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:High-performance_liquid_chromatography.jpg))
+- HPLC — Nadina Wiórkiewicz (Nadine90), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped ([source](https://commons.wikimedia.org/wiki/File:UltiMate_3000_HPLC.jpg))
 - FTIR — Wang, F., Zhang, L., Zhang, X., Li, H. and Wu, S., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([source](https://commons.wikimedia.org/wiki/File:FTIR_spectrometer.png))
 - UV — Wiki210397, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([source](https://commons.wikimedia.org/wiki/File:Wiki21039722.jpg))
 
