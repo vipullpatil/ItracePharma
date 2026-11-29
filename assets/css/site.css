@@ -706,41 +706,34 @@ section[id],article[id]{scroll-margin-top:150px}
 .rep-tag.rep-lg{position:absolute;font-size:.56rem;right:.6rem;bottom:.6rem}
 
 /* ======================================================================
-   Font style switch: "calm" (Fraunces + DM Sans + DM Mono)
+   Font style switch: "calm" = clean sans (Manrope), same layout
    ====================================================================== */
-.font-btn{font-family:"Fraunces",Georgia,serif;font-size:1rem;line-height:1}
+.font-btn{font-size:1rem;line-height:1}
 .font-btn .fb-bold{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:120%;font-size:.95rem}
-.font-btn .fb-calm{display:none;font-style:italic;font-weight:400;font-size:1.1rem}
+.font-btn .fb-calm{display:none;font-family:"Manrope",sans-serif;font-weight:500;font-size:1rem}
 [data-font="calm"] .font-btn .fb-bold{display:none}
 [data-font="calm"] .font-btn .fb-calm{display:inline}
 
-[data-font="calm"]{--display:"DM Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;--head:"Fraunces",Georgia,serif}
-[data-font="calm"] body{font-size:16.5px;line-height:1.7}
+[data-font="calm"]{--display:"Manrope",system-ui,sans-serif;--mono:"Manrope",system-ui,sans-serif}
+[data-font="calm"] body{line-height:1.7}
 [data-font="calm"] *{font-stretch:100%!important}
-/* headings: soft serif, lighter, roomier */
-[data-font="calm"] :is(h1,h2,.hl,.ph-title,.big-quote,.ot-h,.cta-in h2,.svc h3,.hc-body h3,.b-title,.cert h3,.why h3,.open-box h3,.side-cta h3,.np-card b,.inst h4,.inst-hero b,.stat b,.facts b,.usp b,.marquee span,.sys-model,.visit-info h3,.used-card b){
-  font-family:var(--head);letter-spacing:-.01em}
-[data-font="calm"] :is(h1,.hl,.ph-title){font-weight:400;line-height:1.04;letter-spacing:-.02em}
-[data-font="calm"] h2{font-weight:420;line-height:1.1}
-[data-font="calm"] :is(.hl em,.ph-title em,h2 em,.ot-h em){font-style:italic;font-weight:350}
-[data-font="calm"] h2 em{color:var(--mute)}
-[data-font="calm"] :is(.svc h3,.hc-body h3,.cert h3,.why h3,.np-card b,.inst h4,.b-title,.side-cta h3,.open-box h3,.visit-info h3){font-weight:480}
-[data-font="calm"] .big-quote{font-weight:350;line-height:1.3}
-[data-font="calm"] .big-quote b{font-weight:500}
-[data-font="calm"] :is(.stat b,.inst-hero b){font-weight:320;letter-spacing:-.02em}
-[data-font="calm"] .facts b{font-weight:450}
-[data-font="calm"] .marquee span{font-weight:300;font-style:italic}
-/* labels & buttons: sentence case, gentle spacing */
-[data-font="calm"] :is(.mono,.btn,.menu a,.menu .dd a,.sn-links a,.go,.flip-btn,.chip,.crumbs,.idx,.tag,.cap,.badge,.tb-in,.field label,.sd-k,.kb h5,.cap-box h4,.f-grid h5,.f-bottom,.rep-tag,.credit,.more-link,.zoom,.sl-ctrl button,.scope-head,.scope-foot div,.axis,.np-card .mono,.used-card .mono,.hc-body .no,.svc .no,.cert-no,.why-n,.stat span,.facts small,.usp small,.creds li span,.tech-tbl thead th,.side-nav h4,.f-hint,.form-note,.sn-label){
-  text-transform:none!important;letter-spacing:.01em!important}
-[data-font="calm"] .btn{font-family:var(--display);font-weight:500;font-size:.88rem;border-radius:999px;padding:.95rem 1.5rem}
-[data-font="calm"] .nav-right>.btn,.menu .m-cta .btn{padding:.75rem 1.2rem}
-[data-font="calm"] .menu a{font-family:var(--display);font-size:.88rem;font-weight:450}
+/* headings: normal width, medium weight, gentle tracking */
+[data-font="calm"] :is(h1,.hl,.ph-title){font-weight:650;letter-spacing:-.03em;line-height:1.05}
+[data-font="calm"] h2{font-weight:650;letter-spacing:-.025em;line-height:1.1}
+[data-font="calm"] :is(.hl em,.ph-title em){font-weight:500}
+[data-font="calm"] h2 em{font-weight:450}
+[data-font="calm"] :is(.svc h3,.hc-body h3,.cert h3,.why h3,.np-card b,.inst h4,.b-title,.side-cta h3,.open-box h3,.visit-info h3,.ot-h,.cta-in h2){font-weight:650;letter-spacing:-.015em}
+[data-font="calm"] .big-quote{font-weight:450;letter-spacing:-.015em}
+[data-font="calm"] .big-quote b{font-weight:700}
+[data-font="calm"] :is(.stat b,.inst-hero b){font-weight:400;letter-spacing:-.03em}
+[data-font="calm"] .marquee span{font-weight:400}
+[data-font="calm"] .logo>span{font-weight:700;letter-spacing:-.01em}
+/* labels: sentence case, small, quiet */
+[data-font="calm"] :is(.mono,.btn,.menu a,.menu .dd a,.sn-links a,.go,.flip-btn,.chip,.crumbs,.idx,.tag,.cap,.badge,.tb-in,.field label,.sd-k,.kb h5,.cap-box h4,.f-grid h5,.f-bottom,.rep-tag,.credit,.more-link,.zoom,.sl-ctrl button,.scope-head,.scope-foot div,.axis,.hc-body .no,.svc .no,.cert-no,.why-n,.stat span,.facts small,.usp small,.creds li span,.tech-tbl thead th,.side-nav h4,.f-hint,.form-note,.sn-label,.np-card .mono,.used-card .mono,.peak){
+  text-transform:none!important;letter-spacing:0!important}
+[data-font="calm"] :is(.mono,.idx,.tag,.crumbs,.sd-k,.kb h5,.cap-box h4,.f-grid h5,.facts small,.stat span,.creds li span,.sn-label){font-weight:500}
+[data-font="calm"] .btn{font-weight:600;font-size:.86rem}
+[data-font="calm"] .menu a{font-size:.86rem;font-weight:500}
 [data-font="calm"] .menu .dd a{font-size:.86rem}
-[data-font="calm"] .sn-links a{font-family:var(--display);font-size:.84rem;border-radius:999px;padding:.45rem .95rem}
-[data-font="calm"] .chip{border-radius:999px;font-size:.72rem;padding:.3rem .65rem}
-[data-font="calm"] .badge{border-radius:999px}
-[data-font="calm"] .tb-cta{border-radius:999px}
-[data-font="calm"] .lead{font-weight:400}
-[data-font="calm"] .logo>span{font-family:var(--head);font-weight:500;letter-spacing:0}
-[data-font="calm"] .wordmark{font-family:var(--head);font-weight:300;font-style:italic;letter-spacing:-.03em}
+[data-font="calm"] .sn-links a{font-size:.82rem;font-weight:500}
+[data-font="calm"] .chip{font-size:.74rem}

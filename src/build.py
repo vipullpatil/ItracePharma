@@ -317,7 +317,7 @@ def render(fname, active, title, desc, body):
 {HEAD_SCRIPT}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,300..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v={asset_ver('assets/css/site.css')}">
 </head>
 <body data-page="{active}">
