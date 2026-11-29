@@ -6,6 +6,7 @@ Edit content in src/partials/*.html or the data below, then run:
 Every page (index.html, about.html, ...) is regenerated in the repo root
 with the shared header, dropdown navigation and footer.
 """
+import hashlib
 import re
 from pathlib import Path
 from urllib.parse import quote
@@ -297,6 +298,11 @@ def renumber(html):
     return re.sub(r'<div class="idx"><b>\d\d</b>', f, html)
 
 
+def asset_ver(path):
+    """Short content hash so browsers fetch the new file after every change."""
+    return hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:8]
+
+
 def render(fname, active, title, desc, body):
     body = renumber(fix_links(body.replace(' style="padding-top:0"', "")))
     html = f'''<!DOCTYPE html>
@@ -312,7 +318,7 @@ def render(fname, active, title, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,300..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v={asset_ver('assets/css/site.css')}">
 </head>
 <body data-page="{active}">
 <a href="#main" class="skip">Skip to content</a>
@@ -325,7 +331,7 @@ def render(fname, active, title, desc, body):
 
 {footer()}
 
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v={asset_ver('assets/js/site.js')}" defer></script>
 </body>
 </html>
 '''
