@@ -240,7 +240,7 @@ def footer():
     <div class="wordmark" aria-hidden="true">i-TRACE</div>
     <div class="f-bottom mono">
       <span>© <span id="yr"></span> i-Trace Pharmaceuticals Solutions Pvt. Ltd.</span>
-      <a href="#top">Back to top ↑</a>
+      <a href="#page-top" class="to-top">Back to top ↑</a>
     </div>
   </div>
 </footer>'''
@@ -284,7 +284,7 @@ def fix_links(html):
     ids = set(re.findall(r'id="([^"]+)"', html))
     def rep(m):
         anchor = m.group(1)
-        if anchor in ids or anchor not in targets:
+        if anchor in ids or anchor not in targets or anchor == "page-top":
             return m.group(0)
         return f'href="{targets[anchor]}"'
     return re.sub(r'href="#([\w-]+)"', rep, html)
@@ -321,6 +321,7 @@ def render(fname, active, title, desc, body):
 <link rel="stylesheet" href="assets/css/site.css?v={asset_ver('assets/css/site.css')}">
 </head>
 <body data-page="{active}">
+<span id="page-top" aria-hidden="true"></span>
 <a href="#main" class="skip">Skip to content</a>
 
 {header(active)}

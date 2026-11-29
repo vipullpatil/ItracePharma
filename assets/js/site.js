@@ -221,6 +221,14 @@
     rv.forEach((e, i) => { e.style.transitionDelay = ((i % 3) * 70) + 'ms'; io.observe(e); });
   }
 
+  /* ---------- back to top ---------- */
+  $$('a.to-top').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname + location.search);
+    const skip = $('.skip'); if (skip) skip.focus({ preventScroll: true });
+  }));
+
   /* ---------- open now (IST) + year ---------- */
   const on = $('#openNow');
   if (on) {
