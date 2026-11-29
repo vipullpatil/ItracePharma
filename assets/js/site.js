@@ -24,6 +24,19 @@
     });
   }
 
+  /* ---------- font style toggle (bold / calm) ---------- */
+  const fb = $('#fontBtn');
+  if (fb) {
+    const syncF = () => fb.setAttribute('aria-label', root.dataset.font === 'calm' ? 'Switch to bold font style' : 'Switch to calm font style');
+    syncF();
+    fb.addEventListener('click', () => {
+      const f = root.dataset.font === 'calm' ? 'bold' : 'calm';
+      root.dataset.font = f;
+      try { localStorage.setItem('itrace-font', f); } catch (e) {}
+      syncF();
+    });
+  }
+
   /* ---------- dropdown menus ---------- */
   const dds = $$('.has-dd');
   const closeAll = except => dds.forEach(li => { if (li !== except) { li.classList.remove('open'); const b = $('.dd-btn', li); if (b) b.setAttribute('aria-expanded', 'false'); } });
