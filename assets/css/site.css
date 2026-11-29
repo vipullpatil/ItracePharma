@@ -700,3 +700,7 @@ section[id],article[id]{scroll-margin-top:150px}
 .credit{font-size:.62rem;color:var(--mute);margin-top:.6rem;line-height:1.6;letter-spacing:.02em}
 .credit a{text-decoration:underline;text-underline-offset:2px}
 .credit a:hover{color:var(--acid)}
+/* smaller "Representative image" tag */
+.rep-tag{left:auto;right:.4rem;bottom:.4rem;font-size:.5rem;letter-spacing:.06em;padding:.15rem .35rem;border:0;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(4px);color:var(--mute);line-height:1.4}
+.rep-tag.rep-lg{position:absolute;font-size:.56rem;right:.6rem;bottom:.6rem}

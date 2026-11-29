@@ -513,7 +513,7 @@ def inst_media(ins):
     if ins["photo"] and ins["credit"]:
         c = ins["credit"]
         return (f'<figure class="inst-media rv"><div class="frame inst-photo">{inst_img(ins, "Representative " + ins["name"] + " instrument")}'
-                f'<span class="cap"><b>●</b> Representative image</span></div>'
+                f'<span class="rep-tag rep-lg">Representative image</span></div>'
                 f'<figcaption class="credit mono">Representative {ins["name"]} instrument, not the i-Trace unit. Photo: {c["artist"]}, '
                 f'<a href="{c["licurl"]}" target="_blank" rel="noopener license">{c["lic"]}</a>{", " + c["note"] if c.get("note") else ""}, via '
                 f'<a href="{c["page"]}" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>')
