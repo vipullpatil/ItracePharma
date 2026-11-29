@@ -212,7 +212,10 @@ def header(active):
     </nav>
     <div class="nav-right">
     <a href="quote.html" class="btn">Request a Quote <span class="arr">→</span></a>
-    <button class="theme-btn font-btn" id="fontBtn" type="button" aria-label="Switch to calm font style" title="Font style"><span class="fb-bold" aria-hidden="true">Aa</span><span class="fb-calm" aria-hidden="true">Aa</span></button>
+    <button class="theme-btn view-btn" id="viewBtn" type="button" aria-label="Switch to compact view" title="Change view">
+      <svg class="vb-standard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="7"/><rect x="3" y="13" width="18" height="7"/></svg>
+      <svg class="vb-compact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="7.5" height="7"/><rect x="13.5" y="4" width="7.5" height="7"/><rect x="3" y="13" width="7.5" height="7"/><rect x="13.5" y="13" width="7.5" height="7"/></svg>
+    </button>
     <button class="theme-btn" id="themeBtn" aria-label="Switch to light mode">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -248,8 +251,8 @@ def footer():
 
 HEAD_SCRIPT = ("<script>(function(){var t;try{t=localStorage.getItem('itrace-theme')}catch(e){}"
     "if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';"
-    "document.documentElement.setAttribute('data-theme',t);var f;try{f=localStorage.getItem('itrace-font')}catch(e){}"
-    "document.documentElement.setAttribute('data-font',f==='calm'?'calm':'bold')})();"
+    "document.documentElement.setAttribute('data-theme',t);var v;try{v=localStorage.getItem('itrace-view')}catch(e){}"
+    "document.documentElement.setAttribute('data-view',v==='compact'?'compact':'standard')})();"
     "window.imgNext=function(i){var l=(i.dataset.alt||'').split('|').filter(Boolean);if(l.length){i.src=l.shift();i.dataset.alt=l.join('|')}"
     "else{var b=i.closest('.cert-img');if(b){b.classList.add('noimg');b.setAttribute('aria-disabled','true')}i.remove()}};</script>")
 
@@ -317,7 +320,7 @@ def render(fname, active, title, desc, body):
 {HEAD_SCRIPT}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v={asset_ver('assets/css/site.css')}">
 </head>
 <body data-page="{active}">

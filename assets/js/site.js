@@ -24,16 +24,16 @@
     });
   }
 
-  /* ---------- font style toggle (bold / calm) ---------- */
-  const fb = $('#fontBtn');
-  if (fb) {
-    const syncF = () => fb.setAttribute('aria-label', root.dataset.font === 'calm' ? 'Switch to bold font style' : 'Switch to calm font style');
-    syncF();
-    fb.addEventListener('click', () => {
-      const f = root.dataset.font === 'calm' ? 'bold' : 'calm';
-      root.dataset.font = f;
-      try { localStorage.setItem('itrace-font', f); } catch (e) {}
-      syncF();
+  /* ---------- view toggle (standard / compact) ---------- */
+  const vb = $('#viewBtn');
+  if (vb) {
+    const syncV = () => vb.setAttribute('aria-label', root.dataset.view === 'compact' ? 'Switch to standard view' : 'Switch to compact view');
+    syncV();
+    vb.addEventListener('click', () => {
+      const v = root.dataset.view === 'compact' ? 'standard' : 'compact';
+      root.dataset.view = v;
+      try { localStorage.setItem('itrace-view', v); localStorage.removeItem('itrace-font'); } catch (e) {}
+      syncV();
     });
   }
 
