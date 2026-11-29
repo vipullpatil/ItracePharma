@@ -45,3 +45,14 @@ python3 src/build.py
 ## Deploy
 
 Hosted on GitHub Pages from the `main` branch root (`.nojekyll` keeps files served as-is).
+
+## Image credits
+
+Instrument photos for LC-MS/MS, GC-MS/MS and SEM-EDS are i-Trace's own (from itracepharma.com). Representative photos from Wikimedia Commons:
+
+- HPLC — Dqwyy, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:High-performance_liquid_chromatography.jpg))
+- FTIR — Wang, F., Zhang, L., Zhang, X., Li, H. and Wu, S., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([source](https://commons.wikimedia.org/wiki/File:FTIR_spectrometer.png))
+- UV — Wiki210397, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([source](https://commons.wikimedia.org/wiki/File:Wiki21039722.jpg))
+- ICP-MS — Sarka Na kopci, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([source](https://commons.wikimedia.org/wiki/File:HR-ICP-MS,_high-resolution_inductively_coupled_plasma_ionization_mass_spectrometer_used_for_multi-element_analysis,_in_CAFIA_laboratory,_Czech_Republic.png))
+
+Each representative photo is labelled and credited on its instrument page. Replace them with i-Trace's own photos (same file names in `assets/instruments/`) when available, and remove the entry from `STOCK_PHOTOS` in `src/build.py`.

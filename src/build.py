@@ -125,9 +125,24 @@ for ins in INSTRUMENTS:
     ins["file"] = f"instrument-{ins['slug']}.html"
 
 INST_SYSTEMS = {'lc-ms-ms': ('LCMSMS-Thermo-Fisher-2048x1085.jpg', 'Thermo Scientific™ TSQ Quantis™ Triple Quadrupole Mass Spectrometer', ['Chromeleon™ chromatography data system software (21 CFR)', 'Built for the low detection limits needed to quantify nitrosamine impurities', 'Used to quantify extractable and leachable compounds']), 'gc-ms-ms': ('GCMSMS-Thermo-Fisher.jpg', 'Thermo Scientific™ TSQ™ 8000 Evo Triple Quadrupole GC-MS/MS with FID detector', ['Chromeleon™ software', 'Headspace autosampler for identifying and quantifying volatile compounds', 'FID detector for routine analysis and validation of residual solvents', 'Triple quadrupole detector for nitrosamine quantification, using FDA-published and in-house methods', 'Built-in NIST library to identify most compounds seen in extractables and leachables studies']), 'icp-ms': ('ICP-MS-Thermo-Fisher-.jpg', 'Thermo Scientific™ iCAP™ RQ ICP-MS', ['Complete trace multi-element analysis with comprehensive interference removal', 'Low detection limits for heavy metals and the ICH Q3D element list', 'Qtegra™ Intelligent Scientific Data Solution™ (ISDS) software']), 'sem-eds': ('SEM-EVO-18.jpg', 'ZEISS EVO 18 Special Edition scanning electron microscope with EDS', ['High-resolution surface imaging at magnifications above 100,000×', 'EDS detects the X-rays emitted under the electron beam to show elemental composition', 'Used for surface analysis and material characterisation, including glass delamination per USP &lt;1660&gt;'])}
+# Freely licensed representative photos (Wikimedia Commons) where i-Trace has no own photo.
+STOCK_PHOTOS = {
+    "hplc": dict(artist="Dqwyy", lic="CC0", licurl="https://creativecommons.org/publicdomain/zero/1.0/",
+                 page="https://commons.wikimedia.org/wiki/File:High-performance_liquid_chromatography.jpg"),
+    "ftir": dict(artist="Wang, F., Zhang, L., Zhang, X., Li, H. and Wu, S.", lic="CC BY 4.0", licurl="https://creativecommons.org/licenses/by/4.0/",
+                 page="https://commons.wikimedia.org/wiki/File:FTIR_spectrometer.png"),
+    "uv": dict(artist="Wiki210397", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/",
+               page="https://commons.wikimedia.org/wiki/File:Wiki21039722.jpg"),
+    "icp-ms": dict(artist="Sarka Na kopci", lic="CC BY-SA 4.0", licurl="https://creativecommons.org/licenses/by-sa/4.0/",
+                   page="https://commons.wikimedia.org/wiki/File:HR-ICP-MS,_high-resolution_inductively_coupled_plasma_ionization_mass_spectrometer_used_for_multi-element_analysis,_in_CAFIA_laboratory,_Czech_Republic.png"),
+}
 for ins in INSTRUMENTS:
     sysinfo = INST_SYSTEMS.get(ins["slug"])
-    ins["photo"] = (f"instruments/{ins['slug']}.jpg", "2022/11/" + sysinfo[0]) if sysinfo else None
+    ins["credit"] = STOCK_PHOTOS.get(ins["slug"])
+    if ins["credit"]:
+        ins["photo"] = (f"instruments/{ins['slug']}.jpg", None)
+    else:
+        ins["photo"] = (f"instruments/{ins['slug']}.jpg", "2022/11/" + sysinfo[0]) if sysinfo else None
     ins["model"] = sysinfo[1] if sysinfo else None
     ins["features"] = sysinfo[2] if sysinfo else []
 INST_BY_NAME = {i["name"]: i for i in INSTRUMENTS}
@@ -483,17 +498,27 @@ def build_accreditations():
 
 def inst_img(ins, alt):
     src, remote = ins["photo"]
-    return (f'<img src="assets/{src}" data-r="{REMOTE}{remote}" alt="{alt}" loading="lazy" '
+    dr = f' data-r="{REMOTE}{remote}"' if remote else ""
+    return (f'<img src="assets/{src}"{dr} alt="{alt}" loading="lazy" '
             "onerror=\"if(this.dataset.r){this.src=this.dataset.r;this.dataset.r=''}else{this.parentNode.remove()}\">")
 
 
 def inst_thumb(ins):
     if ins["photo"]:
-        return f'<span class="inst-thumb">{inst_img(ins, ins["name"] + " at i-Trace")}</span>'
+        tag = '<span class="rep-tag">Representative image</span>' if ins["credit"] else ""
+        alt = f'Representative {ins["name"]} instrument' if ins["credit"] else ins["name"] + " at i-Trace"
+        return f'<span class="inst-thumb">{inst_img(ins, alt)}{tag}</span>'
     return f'<span class="inst-thumb blank" aria-hidden="true"><b>{ins["name"]}</b></span>'
 
 
 def inst_media(ins):
+    if ins["photo"] and ins["credit"]:
+        c = ins["credit"]
+        return (f'<figure class="inst-media rv"><div class="frame inst-photo">{inst_img(ins, "Representative " + ins["name"] + " instrument")}'
+                f'<span class="cap"><b>●</b> Representative image</span></div>'
+                f'<figcaption class="credit mono">Representative {ins["name"]} instrument, not the i-Trace unit. Photo: {c["artist"]}, '
+                f'<a href="{c["licurl"]}" target="_blank" rel="noopener license">{c["lic"]}</a>, via '
+                f'<a href="{c["page"]}" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>')
     if ins["photo"]:
         return (f'<figure class="frame inst-photo rv">{inst_img(ins, ins["model"] + " at the i-Trace laboratory")}'
                 f'<figcaption class="cap"><b>●</b> {ins["name"]} · i-Trace laboratory</figcaption></figure>')
