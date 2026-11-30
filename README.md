@@ -75,4 +75,6 @@ Instrument photos for LC-MS/MS, GC-MS/MS, ICP-MS and SEM-EDS are i-Trace's own (
 - FTIR — Wang, F., Zhang, L., Zhang, X., Li, H. and Wu, S., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([source](https://commons.wikimedia.org/wiki/File:FTIR_spectrometer.png))
 - UV — Wiki210397, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([source](https://commons.wikimedia.org/wiki/File:Wiki21039722.jpg))
 
+Other lab photos in `assets/photos/` come from the old itracepharma.com: i-Trace's own SEM photo (DSC_0125), the ICH M7 structural-alerts chart, and two free-licence stock photos the client had uploaded (Pexels / Unsplash).
+
 Each representative photo is labelled and credited on its instrument page. Replace them with i-Trace's own photos (same file names in `assets/instruments/`) when available, and remove the entry from `STOCK_PHOTOS` in `src/build.py`.

@@ -740,3 +740,9 @@ section[id],article[id]{scroll-margin-top:150px}
 .form-done .badge.ok{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;background:var(--acid,#079649);color:#fff}
 #formStatus a,.form-status a{color:inherit;text-decoration:underline}
 .file-field[hidden]{display:none}
+
+/* in-page figures (service + instrument pages) */
+.sd-fig{margin:1.6rem 0 0;border:1px solid var(--line2);background:#fff;overflow:hidden}
+.sd-fig img{width:100%;height:auto;display:block}
+.sd-fig figcaption{background:var(--bg2);color:var(--mute);font-size:.66rem;padding:.7rem 1rem;border-top:1px solid var(--line2);line-height:1.5}
+[data-view="compact"] .sd-fig{border-radius:12px}

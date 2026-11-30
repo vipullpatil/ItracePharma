@@ -54,7 +54,7 @@ SERVICES = [
     dict(slug="glass-delamination", code="S—03", study="Glass Delamination",
          title="Glass Delamination", plain="Glass Delamination",
          short="Assessment of inner-surface durability of glass containers, including SEM-EDS surface examination, aligned with USP &lt;1660&gt;.",
-         img=photo("lab-service-2.jpg", "2018/12/lab-service-2.jpg", "Microscopy examination"),
+         img=photo("photos/sem-lab.jpg", "2021/08/DSC_0125.jpg", "ZEISS scanning electron microscope at the i-Trace laboratory"),
          what="Delamination is the breakdown of a glass container's inner surface, shedding thin glass flakes (lamellae) into the drug solution. Testing evaluates inner-surface durability using accelerated stress studies, particle and visual inspection, extract chemistry (e.g. Si, B, Na) and SEM-EDS imaging of the surface.",
          why="Glass flakes in injectable products are a patient-safety risk and have led to recalls; FDA issued an advisory on glass lamellae in 2011. Risk rises with high pH, citrate or phosphate buffers, terminal sterilisation and long storage, so container suitability should be demonstrated early.",
          how="We stress containers with your formulation or simulants, then examine the surface by SEM-EDS and analyse the extracted elements.",
@@ -63,7 +63,7 @@ SERVICES = [
     dict(slug="method-development-validation", code="S—04", study="Method Development & Validation",
          title="Method Development &amp; Validation", plain="Method Development and Validation",
          short="All types of method development and validation, plus stability and batch analysis testing.",
-         img=part("illus4"),
+         img=photo("photos/pipetting.jpg", "2022/11/pexels-martin-lopez-954583-scaled.jpg", "Sample preparation by pipette in the laboratory"),
          what="Method development designs an analytical procedure that is fit for purpose, choosing the technique, column, mobile phase, detector and sample preparation. Validation then demonstrates its performance: specificity, accuracy, precision, working range, detection and quantitation limits, and robustness.",
          why="Every release, stability and impurity result depends on the method behind it. Regulatory submissions require validated procedures, and weak methods lead to OOS investigations, failed transfers and delays.",
          how="We develop new methods and troubleshoot existing ones, validate them, and use them for stability studies and batch analysis testing.",
@@ -72,7 +72,7 @@ SERVICES = [
     dict(slug="elemental-impurity-analysis", code="S—05", study="Elemental Impurity Analysis",
          title="Elemental Impurity Analysis", plain="Elemental Impurity Analysis",
          short="Elemental impurities by ICP-MS in line with USP &lt;232&gt; and &lt;233&gt;.",
-         img=part("illus5"),
+         img=photo("photos/pouring.jpg", "2022/11/louis-reed-JeInkKlI2Po-unsplash-scaled.jpg", "Preparing a sample solution in the laboratory"),
          what="Elemental impurities are trace metals that can enter a drug from synthesis catalysts, raw materials and excipients, manufacturing equipment or container-closure systems. They are quantified at trace level, typically by ICP-MS, using procedures validated to USP &lt;233&gt;.",
          why="Elements such as arsenic, cadmium, mercury and lead are toxic even at low doses. ICH Q3D sets Permitted Daily Exposures (PDEs) for 24 elements by route of administration (oral, parenteral and inhalation) and expects a documented risk assessment and control strategy for each product.",
          how="We quantify elemental impurities in drug substances, products and packaging extracts by ICP-MS.",
@@ -86,7 +86,9 @@ SERVICES = [
          why="ICH M7 requires these impurities to be assessed, including by (Q)SAR prediction, and controlled to limits such as the Threshold of Toxicological Concern (1.5 µg/day for lifetime exposure). At typical doses that means ppm-level quantitation, which needs sensitive, specific methods.",
          how="We develop and validate trace-level methods to identify and quantify potentially genotoxic impurities at their control limits.",
          tech=["LC-MS/MS", "GC-MS/MS"],
-         guide=["ICH M7", "(Q)SAR", "TTC 1.5 µg/day"]),
+         guide=["ICH M7", "(Q)SAR", "TTC 1.5 µg/day"],
+         figure=("photos/genotoxic-alerts.jpg", "2022/11/genotoxic.jpg",
+                 "Structural alert groups: chemical features that flag a compound as potentially mutagenic during ICH M7 assessment.")),
 ]
 for sv in SERVICES:
     sv["file"] = f"service-{sv['slug']}.html"
@@ -452,12 +454,31 @@ def build_services():
     for sv in SERVICES:
         sv_part = sv_part.replace(f'aria-label="More about {re.sub("<[^>]+>", "", sv["title"]).replace("&amp;", "and")}">Learn more <span aria-hidden="true">↻</span></button>',
                                   f'aria-label="More about {re.sub("<[^>]+>", "", sv["title"]).replace("&amp;", "and")}">Learn more <span aria-hidden="true">↻</span></button><a class="go page-link" href="{sv["file"]}">Full page →</a>', 1)
+    for sv in SERVICES:
+        fig = sv["img"].strip() if "<svg" in sv["img"] else f'<figure class="frame ph">{sv["img"]}</figure>'
+        a = sv_part.index(f'<span>{sv["code"]}</span>')
+        start = sv_part.rfind('<figure', 0, a)
+        art = sv_part.rfind('<article', 0, a)
+        if start > art:
+            end = sv_part.index('</figure>', start) + len('</figure>')
+            sv_part = sv_part[:start] + fig + sv_part[end:]
+        else:
+            sv_part = sv_part[:a].rsplit('<div class="no">', 1)[0] + fig + '\n            <div class="no">' + sv_part[a:]
     hero = page_hero([("Services", None)], "Our <em>services</em>",
                      "Analytical testing for pharmaceutical packaging and drug products, built around USP, ICH, PQRI, BPOG, ISO and EMEA guidance.",
                      ("lab-slide1.jpg", "revslider/lab-slide1.jpg"), sector_nav("services", "services.html"), "Services")
     body = hero + sv_part + part("standards") + part("band") + part("process") + cta_band()
     render("services.html", "services", "Services — i-Trace Pharmaceutical Solutions",
            "Extractables & leachables, nitrosamines, glass delamination, method development & validation, elemental and genotoxic impurity analysis.", body)
+
+
+def sd_figure(sv):
+    if not sv.get("figure"):
+        return ""
+    src, remote, cap = sv["figure"]
+    return (f'<figure class="sd-fig"><img src="assets/{src}" data-r="{REMOTE}{remote}" alt="{cap}" loading="lazy" '
+            "onerror=\"if(this.dataset.r){this.src=this.dataset.r;this.dataset.r=''}else{this.parentNode.remove()}\">"
+            f'<figcaption class="mono">{cap}</figcaption></figure>')
 
 
 def build_service_pages():
@@ -474,7 +495,7 @@ def build_service_pages():
   <div class="wrap sd-grid">
     <article class="sd-main">
       {img}
-      <div class="sd-block rv"><span class="sd-k mono">01 · What it is</span><p>{sv["what"]}</p></div>
+      <div class="sd-block rv"><span class="sd-k mono">01 · What it is</span><p>{sv["what"]}</p>{sd_figure(sv)}</div>
       <div class="sd-block rv"><span class="sd-k mono">02 · Why it matters</span><p>{sv["why"]}</p></div>
       <div class="sd-block rv"><span class="sd-k mono">03 · How we test</span><p>{sv["how"]}</p><div class="chips">{tech}</div></div>
       <div class="sd-block rv"><span class="sd-k mono">04 · Key guidance</span><div class="chips">{guide}</div></div>
@@ -536,12 +557,21 @@ def inst_media(ins):
     return f'<div class="inst-hero rv"><span class="mono">{ins["cat"]}</span><b>{ins["name"]}</b></div>'
 
 
+LAB_EXTRA = {"sem-eds": ("photos/sem-lab.jpg", "2021/08/DSC_0125.jpg", "ZEISS EVO 18 control console and column at the i-Trace laboratory")}
+
+
 def system_block(ins):
     if not ins["model"]:
         return ""
+    extra = ""
+    if ins["slug"] in LAB_EXTRA:
+        src, remote, cap = LAB_EXTRA[ins["slug"]]
+        extra = (f'<figure class="sd-fig"><img src="assets/{src}" data-r="{REMOTE}{remote}" alt="{cap}" loading="lazy" '
+                 "onerror=\"if(this.dataset.r){this.src=this.dataset.r;this.dataset.r=''}else{this.parentNode.remove()}\">"
+                 f'<figcaption class="mono">In the lab · {cap}</figcaption></figure>')
     feats = "".join(f"<li>{f}</li>" for f in ins["features"])
     return (f'<div class="sd-block rv"><span class="sd-k mono">03 · Our system</span>'
-            f'<p class="sys-model">{ins["model"]}</p><ul class="feat-list">{feats}</ul></div>')
+            f'<p class="sys-model">{ins["model"]}</p><ul class="feat-list">{feats}</ul>{extra}</div>')
 
 
 def gallery():
@@ -616,7 +646,7 @@ def build_instruments():
 def build_careers():
     hero = page_hero([("Careers", None)], "Build your career <em>in analytical science</em>",
                      "Join a GxP-focused analytical laboratory working on studies for regulated markets.",
-                     ("lab-slide1.jpg", "revslider/lab-slide1.jpg"), None)
+                     ("photos/pipetting.jpg", "2022/11/pexels-martin-lopez-954583-scaled.jpg"), None)
     why = '''    <div class="why-grid">
       <article class="why rv"><span class="why-n mono">01</span><h3>Advanced instrumentation</h3><p>Work hands-on with LC-MS/MS, GC-MS/MS, ICP-MS, SEM-EDS, HPLC, FTIR and UV.</p></article>
       <article class="why rv"><span class="why-n mono">02</span><h3>Regulated-market work</h3><p>Contribute to studies built around USP, ICH, PQRI, BPOG, ISO and EMEA guidance for client submissions.</p></article>
